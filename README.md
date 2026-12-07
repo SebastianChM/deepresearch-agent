@@ -93,6 +93,24 @@ To run the agent end-to-end from the CLI without the UI:
 uv run python scripts/smoke_test.py --question "Your research question here"
 ```
 
+### Run it locally for free with Ollama
+
+The agent talks to any OpenAI-compatible endpoint, so it can run on a local model with no
+OpenAI account. Web search still uses Tavily, whose free plan includes 1,000 credits a month
+(a basic search costs one).
+
+1. Install [Ollama](https://ollama.com) and pull a model that supports structured outputs, for example `ollama pull qwen3:8b`.
+2. In `.env`, set:
+
+   ```env
+   OPENAI_BASE_URL=http://localhost:11434/v1
+   OPENAI_API_KEY=ollama
+   OPENAI_MODEL=qwen3:8b
+   TAVILY_API_KEY=tvly-...
+   ```
+
+3. Start the app as above. A local model is slower than `gpt-5.4-mini` and its reports are usually less thorough; the evaluation results below were measured with OpenAI.
+
 ## Tech stack
 
 | Layer | Tool |

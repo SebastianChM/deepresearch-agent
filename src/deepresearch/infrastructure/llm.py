@@ -44,6 +44,7 @@ class OpenAIClient:
         self._settings = settings
         self._client = client or AsyncOpenAI(
             api_key=settings.openai_api_key.get_secret_value(),
+            base_url=settings.openai_base_url,
             timeout=_SDK_TIMEOUT_SECONDS,
         )
         self.total_tokens_used: int = 0

@@ -50,3 +50,25 @@ def test_get_settings_returns_cached_instance(monkeypatch: MonkeyPatch) -> None:
     finally:
         get_settings.cache_clear()
     assert first is second
+
+
+def test_settings_defaults_to_openai_endpoint() -> None:
+    settings = Settings(  # type: ignore[call-arg]
+        _env_file=None,
+        openai_api_key=SecretStr("sk"),
+        tavily_api_key=SecretStr("tv"),
+    )
+    assert settings.openai_base_url is None
+
+
+def test_openai_client_uses_configured_base_url() -> None:
+    from deepresearch.infrastructure.llm import OpenAIClient
+
+    settings = Settings(  # type: ignore[call-arg]
+        _env_file=None,
+        openai_api_key=SecretStr("ollama"),
+        tavily_api_key=SecretStr("tv"),
+        openai_base_url="http://localhost:11434/v1",
+    )
+    client = OpenAIClient(settings)
+    assert str(client._client.base_url).rstrip("/") == "http://localhost:11434/v1"

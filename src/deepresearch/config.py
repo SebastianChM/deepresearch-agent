@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     tavily_api_key: SecretStr
     app_access_password: SecretStr | None = None
     openai_model: str = "gpt-5.4-mini"
+    # Any OpenAI-compatible endpoint, e.g. a local Ollama server at
+    # http://localhost:11434/v1. Unset means the OpenAI API.
+    openai_base_url: str | None = None
     max_iterations: Annotated[int, Field(ge=1, le=6)] = 2
     search_results_per_query: Annotated[int, Field(ge=1, le=10)] = 3
     fetch_timeout_seconds: Annotated[float, Field(gt=0.0, le=60.0)] = 10.0
